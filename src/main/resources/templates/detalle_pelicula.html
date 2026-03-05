@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pelicula.titulo}"></title>
+
+    <!-- <link rel="stylesheet" th:href="@{/css/videoclub.css}"> -->
+    <link rel="stylesheet" href="/css/videoclub.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 th:text="${pelicula.titulo}"></h1>
+
+    <video controls>
+
+        <source th:src="${pelicula.urlVideo}" type="video/mp4">
+
+        Tu navegador no soporta video.
+
+    </video>
+
+    <div class="info">
+
+        <p>
+            Director: <span th:text="${pelicula.director}"></span>
+        </p>
+
+        <p>
+            Año: <span th:text="${pelicula.anyo}"></span>
+        </p>
+
+        <p>
+            Genero: <span th:text="${pelicula.genero.name}"></span>
+        </p>
+
+    </div>
+
+    <a href="/peliculas">← Volver al catálogo</a>
+
+</div>
+
+</body>
+</html>

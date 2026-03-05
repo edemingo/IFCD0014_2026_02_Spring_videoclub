@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Película</title>
+
+    <!-- <link rel="stylesheet" th:href="@{/css/videoclub.css}"> -->
+    <link rel="stylesheet" href="/css/videoclub.css">
+</head>
+
+<body>
+
+<form th:action="@{/peliculas/guardar}" method="post" th:object="${pelicula}">
+
+    <h2>Nueva Película</h2>
+
+    <input type="text" th:field="*{titulo}" placeholder="Título">
+
+    <input type="text" th:field="*{director}" placeholder="Director">
+
+    <input type="number" th:field="*{anyo}" placeholder="Año">
+
+    <input type="text" th:field="*{urlVideo}" placeholder="URL del vídeo">
+
+    <select th:field="*{genero}">
+        <option th:each="g:${generos}"
+                th:value="${g.idGenero}"
+                th:text="${g.name}">
+        </option>
+    </select>
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>
+
+</body>
+</html>

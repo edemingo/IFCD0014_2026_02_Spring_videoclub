@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Videoclub Retro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" th:href="@{/css/videoclub.css}"> -->
+    <link rel="stylesheet" href="/css/videoclub.css">
+
+</head>
+
+<body>
+
+<header>
+    VIDECLUB RETRO - PELICULAS
+</header>
+
+<div class="container">
+
+    <form method="get" action="/peliculas" class="search">
+
+        <input type="text" name="titulo" placeholder="Buscar por título">
+
+        <select name="genero">
+            <option value="">Todos los géneros</option>
+            <option th:each="g:${generos}"
+                    th:value="${g.idGenero}"
+                    th:text="${g.name}">
+            </option>
+        </select>
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
+    <div class="grid">
+
+        <div class="card" th:each="p : ${peliculas}">
+
+            <h3 th:text="${p.titulo}"></h3>
+
+            <p>
+                Director: <span th:text="${p.director}"></span>
+            </p>
+
+            <p>
+                Año: <span th:text="${p.anyo}"></span>
+            </p>
+
+            <p>
+                Genero: <span th:text="${p.genero.name}"></span>
+            </p>
+
+            <a th:href="@{/peliculas/{id}(id=${p.id})}">
+                Ver detalle
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="add">
+        <a href="/peliculas/nueva">
+            <button>Nueva película</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
